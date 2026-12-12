@@ -1,457 +1,248 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Surat Cinta Interaktif 💌</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#ff758c">
+    <meta name="description" content="Una carta para Danyssa, mi Corazón.">
+    <title>Para Danyssa, mi Corazón 💌</title>
     <style>
         :root {
             --primary: #ff758c;
-            --secondary: #ff5e78;
+            --secondary: #c82952;
             --text: #2d3436;
         }
 
-        body[data-theme="purple"] {
-            --primary: #a29bfe;
-            --secondary: #6c5ce7;
-        }
-
-        body[data-theme="blue"] {
-            --primary: #74b9ff;
-            --secondary: #0984e3;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { box-sizing: border-box; }
 
         body {
-            background: linear-gradient(135deg, #2d3436, #000000);
+            margin: 0;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Poppins', sans-serif;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 24px 16px;
+            background: linear-gradient(135deg, #462a39, #211922);
             color: white;
-            padding: 20px;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            overflow-x: hidden;
         }
 
-        /* --- LAYAR 1: FORM KOMPOSISI --- */
-        .composer {
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 117, 140, 0.4);
+            animation: fly 10s linear infinite;
+        }
+
+        .card {
             position: relative;
-            z-index: 10;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 1;
+            width: min(100%, 520px);
+            padding: clamp(24px, 6vw, 42px);
             border-radius: 20px;
-            padding: 32px;
-            width: 100%;
-            max-width: 420px;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 0 50px rgba(255, 117, 140, 0.5);
+            color: var(--text);
             text-align: center;
+            animation: reveal 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
         }
 
-        .composer h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2.2rem;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-
-        .composer p.subtitle {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 20px;
-        }
-
-        .field { text-align: left; margin-bottom: 14px; }
-
-        .field label {
-            display: block;
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 6px;
-        }
-
-        .field input, .field textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.2);
-            background: rgba(255,255,255,0.1);
-            color: white;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.9rem;
-            resize: vertical;
-        }
-
-        .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,0.4); }
-        .field input:focus, .field textarea:focus { outline: 2px solid var(--primary); }
-
-        .theme-swatches { display: flex; gap: 10px; margin-bottom: 18px; }
-
-        .swatch {
-            width: 32px; height: 32px; border-radius: 50%;
-            cursor: pointer; border: 2px solid transparent;
-        }
-        .swatch.pink { background: #ff758c; }
-        .swatch.purple { background: #a29bfe; }
-        .swatch.blue { background: #74b9ff; }
-        .swatch.active { border-color: white; transform: scale(1.15); }
-
-        button {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            border: none;
-            border-radius: 30px;
-            padding: 12px 24px;
-            cursor: pointer;
-            transition: transform 0.15s;
-        }
-        button:active { transform: scale(0.96); }
-
-        .btn-primary {
-            width: 100%;
-            background: var(--primary);
-            color: white;
-            font-size: 0.95rem;
-        }
-
-        .share-box {
-            display: none;
-            margin-top: 16px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 12px;
-            padding: 12px;
-        }
-        .share-box.visible { display: block; }
-        .share-box input {
-            width: 100%;
-            background: rgba(0,0,0,0.3);
-            border: none;
-            color: white;
-            padding: 8px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            margin-bottom: 8px;
-        }
-
-        /* --- LAYAR 2: AMPLOP --- */
         .envelope-wrapper {
-            position: relative;
-            cursor: pointer;
+            width: 100px;
+            height: 72px;
+            margin: 0 auto 20px;
             animation: float 3s ease-in-out infinite;
-            z-index: 20;
-            display: none;
         }
-        .envelope-wrapper.visible { display: block; }
 
         .envelope {
-            width: 300px;
-            height: 200px;
-            background: var(--primary);
             position: relative;
+            width: 100%;
+            height: 68px;
             border-radius: 0 0 10px 10px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            background: var(--primary);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
         }
 
         .envelope::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; width: 0; height: 0;
-            border-left: 150px solid transparent;
-            border-right: 150px solid transparent;
-            border-top: 100px solid var(--secondary);
+            inset: 0 auto auto 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-top: 40px solid var(--secondary);
             transform-origin: top;
             transition: transform 0.5s;
-            z-index: 5;
+            z-index: 2;
         }
 
         .envelope::after {
             content: '';
             position: absolute;
-            top: 10px; left: 20px; right: 20px; bottom: 0;
+            inset: 6px 8px 0;
             background: white;
             z-index: 1;
         }
 
         .heart-seal {
             position: absolute;
-            top: 50%; left: 50%;
+            top: 50%;
+            left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 3rem;
-            z-index: 10;
+            font-size: 1.7rem;
+            z-index: 3;
         }
 
-        .click-hint {
-            position: absolute;
-            bottom: -40px;
-            width: 100%;
-            text-align: center;
-            color: rgba(255,255,255,0.8);
-            font-size: 0.9rem;
-            animation: pulse 1.5s infinite;
-        }
-
-        /* --- LAYAR 3: KARTU --- */
-        .card {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.97);
-            width: 90%;
-            max-width: 400px;
-            padding: 30px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 0 50px rgba(255, 117, 140, 0.5);
-            transform: scale(0);
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 10;
-            color: var(--text);
-        }
-        .card.open { transform: scale(1); }
-
-        .photo-frame {
-            width: 130px; height: 130px;
-            margin: 0 auto 16px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 5px solid var(--primary);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            background: #ffe9ec;
-        }
-        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
-
-        .card h1 {
-            font-family: 'Dancing Script', cursive;
+        h1 {
+            margin: 0 0 14px;
             color: var(--secondary);
-            font-size: 2.3rem;
-            margin-bottom: 8px;
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: clamp(2rem, 8vw, 2.8rem);
+            line-height: 1.2;
         }
 
-        .card p#message {
-            font-size: 1rem;
-            line-height: 1.6;
-            margin-bottom: 16px;
-            min-height: 60px;
+        .message {
+            margin: 0;
+            font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+            line-height: 1.75;
+            text-wrap: pretty;
         }
 
-        .card-actions { display: flex; gap: 10px; justify-content: center; }
-        .btn-secondary {
-            background: transparent;
-            border: 1px solid var(--primary) !important;
+        .signature {
+            margin: 20px 0 0;
             color: var(--secondary);
-            font-size: 0.8rem;
-            padding: 8px 16px;
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: 1.6rem;
         }
 
         .music-toggle {
-            position: fixed;
-            top: 16px; right: 16px;
-            z-index: 30;
-            background: rgba(255,255,255,0.15);
-            border-radius: 50%;
-            width: 42px; height: 42px;
-            font-size: 1.1rem;
-            color: white;
-            display: none;
-            align-items: center;
-            justify-content: center;
+            margin-top: 24px;
+            padding: 11px 20px;
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            background: #fff0f3;
+            color: #a81f43;
+            font: 600 0.9rem system-ui, -apple-system, "Segoe UI", sans-serif;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
         }
-        .music-toggle.visible { display: flex; }
+
+        .music-toggle:hover {
+            background: #ffdee6;
+            box-shadow: 0 4px 12px rgba(200, 41, 82, 0.2);
+        }
+
+        .music-toggle:active { transform: scale(0.96); }
+        .music-toggle:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+
+        .music-status {
+            min-height: 1.2em;
+            margin: 8px 0 0;
+            color: #a81f43;
+            font-size: 0.8rem;
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.85) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+            50% { transform: translateY(-12px); }
         }
-        @keyframes pulse { 0% { opacity: 0.5; } 100% { opacity: 1; } }
 
-        .bg-hearts {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            overflow: hidden; pointer-events: none; z-index: 1;
-        }
-        .bg-heart {
-            position: absolute;
-            animation: fly 10s linear infinite;
-            bottom: -50px;
-        }
         @keyframes fly {
             0% { transform: translateY(0) rotate(0deg); opacity: 1; }
             100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
         }
+
+        @media (max-width: 380px) {
+            body { padding: 16px 12px; }
+            .card { padding: 22px 18px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card, .envelope-wrapper, .bg-heart { animation: none; }
+            .music-toggle, .envelope::before { transition: none; }
+        }
     </style>
 </head>
 <body>
+    <div class="bg-hearts" id="bg-hearts" aria-hidden="true"></div>
 
-    <audio id="bg-music" loop>
-        <source src="musik.mp3" type="audio/mpeg">
-    </audio>
-
-    <div class="bg-hearts" id="bg-hearts"></div>
-    <button class="music-toggle" id="music-toggle" onclick="toggleMusic()">🔈</button>
-
-    <!-- LAYAR 1: Compose -->
-    <div class="composer" id="composer">
-        <h1>Surat Cinta Interaktif</h1>
-        <p class="subtitle">Buat suratmu sendiri, lalu bagikan link-nya ke orang spesial.</p>
-
-        <div class="field">
-            <label for="input-name">Untuk siapa?</label>
-            <input id="input-name" type="text" placeholder="mis. Sayang" maxlength="30">
+    <main class="card">
+        <div class="envelope-wrapper" aria-hidden="true">
+            <div class="envelope"><span class="heart-seal">❤️</span></div>
         </div>
+        <h1>Para Danyssa, mi Corazón</h1>
+        <p class="message" id="message">Si estás leyendo esto, es porque haces que mis días tengan otro color. Me encanta lo natural que se siente estar contigo: las risas que salen sin buscarlas y hasta los momentos tranquilos donde no hace falta decir demasiado. Nada se compara con lo bien que me hace tenerte en mi vida. Te quiero mucho.</p>
+        <p class="signature">Con mucho cariño ❤️</p>
+        <button class="music-toggle" id="music-toggle" type="button" aria-label="Reproducir música" aria-pressed="false">♫ Escuchar música</button>
+        <p class="music-status" id="music-status" role="status" aria-live="polite"></p>
+    </main>
 
-        <div class="field">
-            <label for="input-message">Pesannya apa?</label>
-            <textarea id="input-message" rows="4" maxlength="300" placeholder="Tulis pesanmu di sini...">Terima kasih sudah selalu ada. Semoga harimu secerah senyummu.</textarea>
-        </div>
-
-        <div class="field">
-            <label>Warna tema</label>
-            <div class="theme-swatches">
-                <div class="swatch pink active" data-theme="pink" onclick="selectTheme('pink', this)"></div>
-                <div class="swatch purple" data-theme="purple" onclick="selectTheme('purple', this)"></div>
-                <div class="swatch blue" data-theme="blue" onclick="selectTheme('blue', this)"></div>
-            </div>
-        </div>
-
-        <button class="btn-primary" onclick="generateLetter()">✨ Buat Surat & Ambil Link</button>
-
-        <div class="share-box" id="share-box">
-            <input id="share-link" type="text" readonly>
-            <button class="btn-primary" style="width:100%; font-size:0.8rem;" onclick="copyLink()">📋 Salin Link</button>
-        </div>
-    </div>
-
-    <!-- LAYAR 2: Amplop -->
-    <div class="envelope-wrapper" id="envelope" onclick="openSurat()">
-        <div class="envelope">
-            <div class="heart-seal">❤️</div>
-        </div>
-        <div class="click-hint">Klik amplopnya...</div>
-    </div>
-
-    <!-- LAYAR 3: Kartu -->
-    <div class="card" id="card">
-        <div class="photo-frame" id="photo-frame">💌</div>
-        <h1 id="greeting">Untukmu</h1>
-        <p id="message"></p>
-        <div class="card-actions">
-            <button class="btn-secondary" onclick="location.href = location.pathname">✏️ Buat Surat Baru</button>
-        </div>
-    </div>
+    <audio id="bg-music" src="musik.mp3" loop preload="none"></audio>
 
     <script>
-        let currentTheme = 'pink';
+        const audio = document.getElementById('bg-music');
+        const musicButton = document.getElementById('music-toggle');
+        const musicStatus = document.getElementById('music-status');
+        const message = document.getElementById('message');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function selectTheme(theme, el) {
-            currentTheme = theme;
-            document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-            el.classList.add('active');
-        }
-
-        function generateLetter() {
-            const name = document.getElementById('input-name').value.trim() || 'Sayang';
-            const message = document.getElementById('input-message').value.trim() ||
-                'Terima kasih sudah selalu ada.';
-
-            const payload = { n: name, m: message, t: currentTheme };
-            const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
-            const link = `${location.origin}${location.pathname}?s=${encoded}`;
-
-            document.getElementById('share-link').value = link;
-            document.getElementById('share-box').classList.add('visible');
-        }
-
-        function copyLink() {
-            const input = document.getElementById('share-link');
-            input.select();
-            navigator.clipboard.writeText(input.value).catch(() => document.execCommand('copy'));
-        }
-
-        function toggleMusic() {
-            const audio = document.getElementById('bg-music');
-            const btn = document.getElementById('music-toggle');
+        musicButton.addEventListener('click', async () => {
             if (audio.paused) {
-                audio.play().catch(() => {});
-                btn.textContent = '🔊';
+                try {
+                    await audio.play();
+                    musicButton.textContent = '♫ Pausar música';
+                    musicButton.setAttribute('aria-label', 'Pausar música');
+                    musicButton.setAttribute('aria-pressed', 'true');
+                    musicStatus.textContent = '';
+                } catch {
+                    musicStatus.textContent = 'No se pudo reproducir la música.';
+                }
             } else {
                 audio.pause();
-                btn.textContent = '🔈';
+                musicButton.textContent = '♫ Escuchar música';
+                musicButton.setAttribute('aria-label', 'Reproducir música');
+                musicButton.setAttribute('aria-pressed', 'false');
             }
-        }
+        });
 
-        function openSurat() {
-            const audio = document.getElementById('bg-music');
-            audio.play().then(() => {
-                document.getElementById('music-toggle').textContent = '🔊';
-            }).catch(() => {});
-
-            document.getElementById('envelope').style.transform = 'scale(0)';
-            setTimeout(() => {
-                document.getElementById('envelope').classList.remove('visible');
-                const card = document.getElementById('card');
-                card.classList.add('open');
-                typeWriter(window.__letterMessage, 'message');
-            }, 500);
-
-            createHearts(20);
-        }
-
-        function typeWriter(text, elementId, speed = 45) {
-            let i = 0;
-            const element = document.getElementById(elementId);
-            element.innerHTML = '';
-            function type() {
-                if (i < text.length) {
-                    element.innerHTML += text.charAt(i);
-                    i++;
-                    setTimeout(type, speed);
+        // La carta está en el HTML para que también se lea sin JavaScript.
+        if (!reducedMotion) {
+            const text = message.textContent;
+            let index = 0;
+            message.textContent = '';
+            function typeWriter() {
+                if (index < text.length) {
+                    message.textContent += text.charAt(index++);
+                    setTimeout(typeWriter, 30);
                 }
             }
-            type();
-        }
+            typeWriter();
 
-        function createHearts(num) {
-            const container = document.getElementById('bg-hearts');
-            const colors = { pink: 'rgba(255,117,140,0.35)', purple: 'rgba(162,155,254,0.35)', blue: 'rgba(116,185,255,0.35)' };
-            for (let i = 0; i < num; i++) {
-                const heart = document.createElement('div');
-                heart.classList.add('bg-heart');
-                heart.innerHTML = '❤️';
-                heart.style.color = colors[currentTheme] || colors.pink;
-                heart.style.left = Math.random() * 100 + 'vw';
+            const hearts = document.getElementById('bg-hearts');
+            for (let i = 0; i < 18; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'bg-heart';
+                heart.textContent = '♥';
+                heart.style.left = Math.random() * 100 + '%';
                 heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
                 heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
-                heart.style.animationDelay = Math.random() * 5 + 's';
-                container.appendChild(heart);
+                heart.style.animationDelay = -(Math.random() * 10) + 's';
+                hearts.appendChild(heart);
             }
         }
-
-        // --- Cek apakah ini link surat yang sudah dibuat (mode "penerima") ---
-        (function init() {
-            const params = new URLSearchParams(location.search);
-            const s = params.get('s');
-            if (s) {
-                try {
-                    const payload = JSON.parse(decodeURIComponent(atob(s)));
-                    currentTheme = payload.t || 'pink';
-                    document.body.setAttribute('data-theme', currentTheme);
-                    document.getElementById('greeting').textContent = `Untuk ${payload.n}`;
-                    window.__letterMessage = payload.m;
-
-                    document.getElementById('composer').style.display = 'none';
-                    document.getElementById('envelope').classList.add('visible');
-                    document.getElementById('music-toggle').classList.add('visible');
-                    createHearts(8);
-                    return;
-                } catch (e) {
-                    // link rusak/invalid, fallback ke composer
-                }
-            }
-            // Mode "pengirim": tampilkan form
-            document.getElementById('composer').style.display = 'block';
-        })();
     </script>
 </body>
 </html>

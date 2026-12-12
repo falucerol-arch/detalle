@@ -1,21 +1,11 @@
-# Digital Love Letter
+# Carta para Danyssa 💌
 
-An interactive digital love-letter generator — write a message, pick a color theme, and get a shareable link. Opening that link plays an animated envelope-and-card reveal with your custom message, addressed to whoever you sent it to.
+Una carta romántica para Danyssa, mi Corazón. Se muestra directamente al abrir la página, con animación de escritura, corazones flotantes y música opcional.
 
-Built with vanilla HTML, CSS & JavaScript — no frameworks, no backend. The message and recipient name are encoded directly into the URL, so every letter is just a link.
+## Publicar en GitHub Pages
 
-**🔗 Live demo:** https://5amuel02.github.io/digital-love-letter/
+1. Sube `index.html` y `musik.mp3` a la raíz del repositorio.
+2. En GitHub, abre **Settings → Pages** y selecciona **Deploy from a branch**, la rama principal y la carpeta **/(root)**.
+3. Visita la URL que GitHub Pages indique. No hacen falta parámetros en la URL, compilación, backend ni dependencias.
 
-## How it works
-
-1. **Compose** — enter a name, a message, and pick a theme (pink / purple / blue)
-2. **Share** — the app generates a link with your letter encoded in the URL and gives you a "copy link" button
-3. **Reveal** — whoever opens that link sees an animated envelope; clicking it opens a card with a typewriter-animated message, floating hearts, and background music
-
-## Features
-
-- Shareable, stateless letters — no database, the message lives entirely in the URL
-- Typewriter text animation on reveal
-- Three color themes affecting the whole UI (envelope, card, particles)
-- Background music with a visible mute/unmute toggle (works around browser autoplay restrictions)
-- Fully responsive, single-file implementation
+La música empieza únicamente cuando la persona pulsa **Escuchar música**, conforme a las restricciones de reproducción de los navegadores. La página funciona en móviles y computadoras; si se prefiere reducir el movimiento, se omiten las animaciones.
